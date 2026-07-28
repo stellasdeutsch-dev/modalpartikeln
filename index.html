@@ -51,6 +51,8 @@ h3{font-size:clamp(17px,4.2vw,24px)}
 .gr{color:var(--ink3)}
 
 section{position:relative}
+/* grid-элементы по умолчанию имеют min-width:auto и распирают 1fr-треки — глушим глобально */
+[class*="grid"]>*,.pmg>*,.stats3>*,.paths>*,.plusgrid>*,.qstats>*,.qopts>*,.ptabs>*,.pbtn2>*,.pbtns>*{min-width:0}
 .pad{padding-block:56px}
 @media(min-width:760px){.pad{padding-block:92px}}
 .skybg{background:linear-gradient(180deg,#DCEEFB 0%,#EDF6FD 46%,#FFFFFF 100%)}
@@ -114,8 +116,8 @@ h1 .thin{font-family:var(--body);font-weight:800;font-size:.36em;letter-spacing:
 .qtop img{width:64px;height:64px;border-radius:50%;background:var(--blue);padding:8px;flex:none}
 .qtop h3{font-size:clamp(17px,4.6vw,26px)}
 .qtop p{font-size:12.5px;color:var(--ink2);margin-top:3px}
-.qstats{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:18px}
-@media(min-width:640px){.qstats{grid-template-columns:repeat(4,1fr)}}
+.qstats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:18px}
+@media(min-width:640px){.qstats{grid-template-columns:repeat(4,minmax(0,1fr))}}
 .qstat{display:flex;align-items:center;gap:10px}
 .qstat b{font-family:var(--head);font-size:26px;color:var(--accent);line-height:1}
 .qstat span{font-size:11px;color:var(--ink2);line-height:1.25}
@@ -159,14 +161,14 @@ h1 .thin{font-family:var(--body);font-weight:800;font-size:.36em;letter-spacing:
 
 /* STAT CARDS */
 .stats3{display:grid;gap:12px;margin-top:28px}
-@media(min-width:700px){.stats3{grid-template-columns:repeat(3,1fr);gap:20px}}
+@media(min-width:700px){.stats3{grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}}
 .st{background:#fff;border-radius:18px;padding:22px;box-shadow:var(--sh);position:relative;overflow:hidden}
 .st .big{font-family:var(--head);font-size:clamp(34px,10vw,46px);color:var(--accent);line-height:1}
 .st p{margin-top:9px;font-size:14px;color:var(--ink2);line-height:1.45}
 .st .ghost{position:absolute;right:-8px;bottom:-22px;font-family:var(--head);font-size:96px;color:rgba(62,144,214,.07);line-height:1}
 
 /* PARTICLE BLOCKS */
-.ptabs{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin-top:26px}
+.ptabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px;margin-top:26px}
 .ptabs button{padding:14px 4px;border-radius:12px;background:#fff;box-shadow:0 10px 24px -18px rgba(47,62,75,.7);
   font-family:var(--head);font-size:clamp(13px,3.7vw,19px);color:var(--ink3);transition:.24s;text-transform:lowercase;
   border:2px solid transparent}
@@ -201,16 +203,16 @@ h1 .thin{font-family:var(--body);font-weight:800;font-size:.36em;letter-spacing:
 .abrow .de em{font-style:normal;color:var(--accent)}
 
 /* PLUS MINUS CIRCLES */
-.pmg{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;margin-top:28px}
-@media(min-width:760px){.pmg{grid-template-columns:repeat(4,1fr);gap:22px}}
+.pmg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:28px}
+@media(min-width:760px){.pmg{grid-template-columns:repeat(4,minmax(0,1fr));gap:22px}}
 .pm{text-align:center}
 .pmc{width:82px;height:82px;border-radius:50%;background:var(--blue);margin:0 auto 14px;position:relative;
   display:grid;place-content:center;font-family:var(--head);font-size:22px;color:var(--accent)}
 .pmc .badge{position:absolute;top:-2px;right:-2px;width:26px;height:26px;border-radius:50%;display:grid;place-content:center;
   font-size:15px;font-weight:900;color:#fff;border:3px solid #fff}
-.pm.minus .pmc{background:#EEF1F3;color:#8A97A2}
-.pm.minus .badge{background:#8A97A2}
-.pm.plus .badge{background:var(--green)}
+.pm.neg .pmc{background:#EEF1F3;color:#8A97A2}
+.pm.neg .badge{background:#8A97A2}
+.pm.plus2 .badge{background:var(--green)}
 .pm b{display:block;font-family:var(--head);text-transform:uppercase;font-size:13.5px;color:var(--ink);line-height:1.2}
 .pm p{margin-top:8px;font-size:13px;color:var(--ink2);line-height:1.45}
 
@@ -263,7 +265,7 @@ tr:last-child td{border-bottom:0}
 .qs{margin-top:20px;font-size:clamp(17px,4.6vw,24px);font-weight:800;color:var(--ink);line-height:1.35;text-align:center}
 .qs .gap{display:inline-block;min-width:72px;border-bottom:3px solid var(--gold2);text-align:center;color:var(--gold2)}
 .qi{text-align:center;font-size:13.5px;color:var(--ink2);margin-top:10px}
-.qopts{display:grid;grid-template-columns:repeat(2,1fr);gap:9px;margin-top:20px}
+.qopts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin-top:20px}
 .qopt{padding:15px 5px;border-radius:12px;background:var(--sky2);border:2px solid var(--blue2);
   font-family:var(--head);font-size:17px;color:var(--ink);transition:.2s;text-transform:lowercase}
 .qopt:active{transform:scale(.97)}
@@ -301,7 +303,7 @@ tr:last-child td{border-bottom:0}
 
 /* OFFER */
 .plusgrid{display:grid;gap:12px;margin-top:26px}
-@media(min-width:760px){.plusgrid{grid-template-columns:repeat(2,1fr);gap:18px}}
+@media(min-width:760px){.plusgrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}}
 .plus{background:#fff;border-radius:16px;padding:19px;display:flex;gap:14px;box-shadow:var(--sh)}
 .plus .pi{width:42px;height:42px;border-radius:12px;flex:none;background:var(--blue);color:var(--accent);
   display:grid;place-content:center;font-family:var(--head);font-size:15px}
@@ -744,10 +746,10 @@ var PARTS=[
 ];
 
 var PM=[
- {t:'minus',ic:'—',b:'Их нет в словаре',p:'Открываешь Duden, а там «частица, усилительная». Смысл ловится только из контекста и примеров.'},
- {t:'minus',ic:'—',b:'Нельзя перевести дословно',p:'Каждый раз русский эквивалент разный: то «а», то «же», то «ведь», то вообще ничего.'},
- {t:'plus',ic:'+',b:'Речь звучит по-человечески',p:'Одно слово — и фраза перестаёт быть переводом из разговорника. Это слышно сразу.'},
- {t:'plus',ic:'+',b:'Понимаешь фильмы и людей',p:'Половина оттенков в живой речи держится именно на них. Начал замечать — начал понимать.'}
+ {t:'neg',ic:'—',b:'Их нет в словаре',p:'Открываешь Duden, а там «частица, усилительная». Смысл ловится только из контекста и примеров.'},
+ {t:'neg',ic:'—',b:'Нельзя перевести дословно',p:'Каждый раз русский эквивалент разный: то «а», то «же», то «ведь», то вообще ничего.'},
+ {t:'plus2',ic:'+',b:'Речь звучит по-человечески',p:'Одно слово — и фраза перестаёт быть переводом из разговорника. Это слышно сразу.'},
+ {t:'plus2',ic:'+',b:'Понимаешь фильмы и людей',p:'Половина оттенков в живой речи держится именно на них. Начал замечать — начал понимать.'}
 ];
 
 var POS=[
@@ -875,7 +877,7 @@ $('ptabs').addEventListener('click',function(e){
 
 /* plus-minus */
 $('pmg').innerHTML=PM.map(function(m){
-  return '<div class="pm '+m.t+' rv"><div class="pmc">'+(m.t==='plus'?'✓':'✕')+
+  return '<div class="pm '+m.t+' rv"><div class="pmc">'+(m.t==='plus2'?'✓':'✕')+
     '<span class="badge">'+m.ic+'</span></div><b>'+m.b+'</b><p>'+m.p+'</p></div>';}).join('');
 
 /* position */
